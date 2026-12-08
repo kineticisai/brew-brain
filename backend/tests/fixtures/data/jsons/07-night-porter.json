@@ -1,0 +1,81 @@
+{
+ "RECIPES": {
+  "RECIPE": {
+   "NAME": "Night Porter",
+   "TYPE": "All Grain",
+   "BATCH_SIZE": "18.927",
+   "BOIL_TIME": "60",
+   "OG": "1.056",
+   "IBU": "28",
+   "NOTES": "",
+   "STYLE": {
+    "NAME": "Unknown Dark Thing",
+    "TYPE": "Ale"
+   },
+   "FERMENTABLES": {
+    "FERMENTABLE": [
+     {
+      "NAME": "Field Pale",
+      "TYPE": "Grain",
+      "YIELD": "80",
+      "COLOR": "2",
+      "AMOUNT": "4.0"
+     },
+     {
+      "NAME": "Night Roast",
+      "TYPE": "Grain",
+      "YIELD": "70",
+      "COLOR": "400",
+      "AMOUNT": "0.5"
+     },
+     {
+      "NAME": "Mystery Grain",
+      "TYPE": "Grain",
+      "YIELD": "75",
+      "COLOR": "5",
+      "AMOUNT": "0.5"
+     },
+     {
+      "NAME": "Crystal Malt",
+      "TYPE": "Grain",
+      "YIELD": "74",
+      "COLOR": "60",
+      "AMOUNT": "0.1"
+     }
+    ]
+   },
+   "HOPS": {
+    "HOP": [
+     {
+      "NAME": "Hedgerow",
+      "ALPHA": "6",
+      "AMOUNT": "0.03",
+      "USE": "Boil",
+      "TIME": "60"
+     },
+     {
+      "NAME": "Hedge Row",
+      "ALPHA": "6",
+      "AMOUNT": "0.005",
+      "USE": "Boil",
+      "TIME": "10"
+     }
+    ]
+   },
+   "YEASTS": {
+    "YEAST": {
+     "NAME": "Hearth Ale",
+     "ATTENUATION": "76"
+    }
+   },
+   "MASH": {
+    "MASH_STEPS": {
+     "MASH_STEP": {
+      "STEP_TEMP": "67",
+      "STEP_TIME": "60"
+     }
+    }
+   }
+  }
+ }
+}

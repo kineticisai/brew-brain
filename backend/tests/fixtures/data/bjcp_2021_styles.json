@@ -1,0 +1,149 @@
+{
+ "meta": {
+  "note": "Invented styles for tests. Not BJCP data."
+ },
+ "categories": [],
+ "styles": [
+  {
+   "id": "T1",
+   "name": "Copper Meadow Ale",
+   "aliases": [
+    "Meadow Ale"
+   ],
+   "category": "Invented",
+   "overall_impression": "A made-up amber beer with toast and honey.",
+   "aroma": "A made-up amber beer with toast and honey.",
+   "flavor": "A made-up amber beer with toast and honey.",
+   "vitals": {
+    "og": {
+     "min": 1.044,
+     "max": 1.052
+    },
+    "fg": {
+     "min": 1.01,
+     "max": 1.014
+    },
+    "ibu": {
+     "min": 20,
+     "max": 30
+    },
+    "srm": {
+     "min": 10,
+     "max": 16
+    },
+    "abv": {
+     "min": 4.2,
+     "max": 5.2
+    }
+   }
+  },
+  {
+   "id": "T2",
+   "name": "Cloudbank IPA",
+   "aliases": [
+    "Murky",
+    "Orchard IPA"
+   ],
+   "category": "Invented",
+   "overall_impression": "A made-up soft, cloudy beer with mango and peach.",
+   "aroma": "A made-up soft, cloudy beer with mango and peach.",
+   "flavor": "A made-up soft, cloudy beer with mango and peach.",
+   "vitals": {
+    "og": {
+     "min": 1.06,
+     "max": 1.072
+    },
+    "fg": {
+     "min": 1.012,
+     "max": 1.016
+    },
+    "ibu": {
+     "min": 30,
+     "max": 50
+    },
+    "srm": {
+     "min": 4,
+     "max": 7
+    },
+    "abv": {
+     "min": 6.0,
+     "max": 7.5
+    }
+   }
+  },
+  {
+   "id": "T3",
+   "name": "Harbor IPA",
+   "aliases": [
+    "IPA"
+   ],
+   "category": "Invented",
+   "overall_impression": "A made-up bitter beer with pine and grapefruit.",
+   "aroma": "A made-up bitter beer with pine and grapefruit.",
+   "flavor": "A made-up bitter beer with pine and grapefruit.",
+   "vitals": {
+    "og": {
+     "min": 1.055,
+     "max": 1.065
+    },
+    "fg": {
+     "min": 1.008,
+     "max": 1.012
+    },
+    "ibu": {
+     "min": 50,
+     "max": 70
+    },
+    "srm": {
+     "min": 5,
+     "max": 9
+    },
+    "abv": {
+     "min": 5.5,
+     "max": 6.8
+    }
+   }
+  },
+  {
+   "id": "T4",
+   "name": "Tølvik Lager",
+   "aliases": [],
+   "category": "Invented",
+   "overall_impression": "A made-up crisp lager with bread and flowers.",
+   "aroma": "A made-up crisp lager with bread and flowers.",
+   "flavor": "A made-up crisp lager with bread and flowers.",
+   "vitals": {
+    "og": {
+     "min": 1.046,
+     "max": 1.05
+    },
+    "fg": {
+     "min": 1.008,
+     "max": 1.012
+    },
+    "ibu": {
+     "min": 18,
+     "max": 24
+    },
+    "srm": {
+     "min": 3,
+     "max": 5
+    },
+    "abv": {
+     "min": 4.6,
+     "max": 5.2
+    }
+   }
+  },
+  {
+   "id": "T5",
+   "name": "Cellar Experiment",
+   "aliases": [],
+   "category": "Invented",
+   "overall_impression": "A made-up catch-all with no set numbers.",
+   "aroma": "A made-up catch-all with no set numbers.",
+   "flavor": "A made-up catch-all with no set numbers.",
+   "vitals": null
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "RECIPES": {
+  "RECIPE": {
+   "NAME": "Harbor Bitter",
+   "TYPE": "All Grain",
+   "BATCH_SIZE": "18.927",
+   "BOIL_TIME": "60",
+   "OG": "1.06",
+   "IBU": "60",
+   "NOTES": "",
+   "STYLE": {
+    "NAME": "Harbor IPA",
+    "TYPE": "Ale"
+   },
+   "FERMENTABLES": {
+    "FERMENTABLE": [
+     {
+      "NAME": "Field Pale",
+      "TYPE": "Grain",
+      "YIELD": "80",
+      "COLOR": "2",
+      "AMOUNT": "5.0"
+     },
+     {
+      "NAME": "Beet Sugar",
+      "TYPE": "Sugar",
+      "YIELD": "100",
+      "COLOR": "0",
+      "AMOUNT": "0.3"
+     }
+    ]
+   },
+   "HOPS": {
+    "HOP": [
+     {
+      "NAME": "Ridgepine",
+      "ALPHA": "10",
+      "AMOUNT": "0.04",
+      "USE": "Boil",
+      "TIME": "60"
+     }
+    ]
+   },
+   "YEASTS": {
+    "YEAST": {
+     "NAME": "Plain Ale",
+     "ATTENUATION": "78"
+    }
+   },
+   "MASH": {
+    "MASH_STEPS": {
+     "MASH_STEP": {
+      "STEP_TEMP": "67",
+      "STEP_TIME": "60"
+     }
+    }
+   }
+  }
+ }
+}

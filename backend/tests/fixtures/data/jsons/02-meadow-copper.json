@@ -1,0 +1,74 @@
+{
+ "RECIPES": {
+  "RECIPE": {
+   "NAME": "Meadow Copper",
+   "TYPE": "All Grain",
+   "BATCH_SIZE": "18.927",
+   "BOIL_TIME": "60",
+   "OG": "1.048",
+   "IBU": "25",
+   "NOTES": "",
+   "STYLE": {
+    "NAME": "Harvest Amber",
+    "TYPE": "Ale"
+   },
+   "FERMENTABLES": {
+    "FERMENTABLE": [
+     {
+      "NAME": "Field Pale",
+      "TYPE": "Grain",
+      "YIELD": "80",
+      "COLOR": "2",
+      "AMOUNT": "4.25"
+     },
+     {
+      "NAME": "Amber Toast",
+      "TYPE": "Grain",
+      "YIELD": "76",
+      "COLOR": "25",
+      "AMOUNT": "0.5"
+     },
+     {
+      "NAME": "Deep Kiln",
+      "TYPE": "Grain",
+      "YIELD": "74",
+      "COLOR": "60",
+      "AMOUNT": "0.25"
+     }
+    ]
+   },
+   "HOPS": {
+    "HOP": [
+     {
+      "NAME": "Quiet Valley",
+      "ALPHA": "5",
+      "AMOUNT": "0.03",
+      "USE": "First Wort",
+      "TIME": "60"
+     },
+     {
+      "NAME": "Quiet Valley",
+      "ALPHA": "5",
+      "AMOUNT": "0.02",
+      "USE": "Boil",
+      "TIME": "0"
+     }
+    ]
+   },
+   "YEASTS": {
+    "YEAST": {
+     "NAME": "Hearth Ale",
+     "ATTENUATION": "76"
+    }
+   },
+   "MASH": {
+    "MASH_STEPS": {
+     "MASH_STEP": {
+      "STEP_TEMP": "67",
+      "STEP_TIME": "60"
+     }
+    }
+   }
+  }
+ }
+}

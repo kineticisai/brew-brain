@@ -1,0 +1,87 @@
+{
+ "RECIPES": {
+  "RECIPE": {
+   "NAME": "Orchard Haze",
+   "TYPE": "All Grain",
+   "BATCH_SIZE": "18.927",
+   "BOIL_TIME": "60",
+   "OG": "1.064",
+   "IBU": "40",
+   "NOTES": "Fermentation temp: 66F",
+   "STYLE": {
+    "NAME": "Cloudbank IPA",
+    "TYPE": "Ale"
+   },
+   "FERMENTABLES": {
+    "FERMENTABLE": [
+     {
+      "NAME": "Field Pale",
+      "TYPE": "Grain",
+      "YIELD": "80",
+      "COLOR": "2",
+      "AMOUNT": "4.0"
+     },
+     {
+      "NAME": "Soft Oat Flake",
+      "TYPE": "Adjunct",
+      "YIELD": "72",
+      "COLOR": "2",
+      "AMOUNT": "1.0"
+     }
+    ]
+   },
+   "HOPS": {
+    "HOP": [
+     {
+      "NAME": "Ridgepine",
+      "ALPHA": "10",
+      "AMOUNT": "0.02",
+      "USE": "Boil",
+      "TIME": "60"
+     },
+     {
+      "NAME": "Sunfall",
+      "ALPHA": "13",
+      "AMOUNT": "0.0851",
+      "USE": "Aroma",
+      "TIME": "20"
+     },
+     {
+      "NAME": "Sunfall",
+      "ALPHA": "13",
+      "AMOUNT": "0.1134",
+      "USE": "Dry Hop",
+      "TIME": "5760"
+     },
+     {
+      "NAME": "Quiet Valley",
+      "ALPHA": "5",
+      "AMOUNT": "0.01",
+      "USE": "Mash",
+      "TIME": "60"
+     }
+    ]
+   },
+   "YEASTS": {
+    "YEAST": {
+     "NAME": "Orchard Ale",
+     "ATTENUATION": "74"
+    }
+   },
+   "MASH": {
+    "MASH_STEPS": {
+     "MASH_STEP": [
+      {
+       "STEP_TEMP": "68",
+       "STEP_TIME": "60"
+      },
+      {
+       "STEP_TEMP": "76",
+       "STEP_TIME": "0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
