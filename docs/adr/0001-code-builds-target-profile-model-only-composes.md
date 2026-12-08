@@ -1,0 +1,3 @@
+# Code builds the Target Profile and does the maths; the model only composes
+
+The model that writes recipes is deliberately small and fine-tuned, so ordinary code reads the Brew Request, retrieves Candidates and assembles the Target Profile, which is the model's whole input. The model returns proportions, timings and ingredient choices, and code calculates all weights, volumes and vital statistics. We chose this over letting a model interpret the request or do arithmetic; because training examples follow the Target Profile and output formats, changing this split would mean rebuilding the training data and fine-tuning again.
