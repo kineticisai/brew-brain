@@ -6,7 +6,7 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     model: str = "ollama"
-    model_name: str = "hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF"
+    model_name: str = "brewbrain-qwen3-8b"
     embedder: str = "ollama"
     embedder_name: str = "hf.co/CompendiumLabs/bge-base-en-v1.5-gguf"
     ollama_url: str = "http://127.0.0.1:11434"

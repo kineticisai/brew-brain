@@ -63,6 +63,10 @@ def _ollama(url, path, body, timeout=300):
             return json.load(response)
     except urllib.error.HTTPError as problem:
         detail = problem.read().decode(errors="replace")[:300]
+        if problem.code == 404:
+            raise AdapterError(
+                f"Ollama has no model called {body['model']}. See the README for how to create or pull it. ({detail})"
+            ) from problem
         raise AdapterError(f"Ollama refused {body['model']}: {detail}") from problem
     except (OSError, ValueError) as problem:
         raise AdapterError(f"Could not reach Ollama at {url}: {problem}") from problem
@@ -99,6 +103,8 @@ class OllamaModel:
             "prompt": target_profile,
             "stream": False,
             "format": ComposedRecipe.model_json_schema(),
+            # Ollama unloads a model after 5 minutes idle, and loading this one takes a while.
+            "keep_alive": "30m",
             "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 1024},
         }
         return _ollama(self.url, "/api/generate", body)["response"]

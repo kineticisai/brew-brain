@@ -186,6 +186,8 @@ Measured with the stand-in model's tokenizer (Llama 3.2 1B):
 
 Profile plus output fits within 2,048 tokens.
 
+With the fine-tuned model's tokenizer (Qwen3), the 20 training profiles are 730 to 1,020 tokens (median 881), their recipes 165 to 388, and the longest profile plus recipe 1,370. Ten new test requests gave profiles of 808 to 1,224 tokens. The Ollama adapter allows 4,096 tokens of context.
+
 ## How it is used
 
 - The profile is sent as the whole prompt, as one user turn with no system prompt. Train on exactly that.

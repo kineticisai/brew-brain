@@ -4,21 +4,59 @@ Simple knowledge retrieval project for generating brewing recipes from mixed dat
 
 You describe a beer in your own words. Code reads the Targets, retrieves Candidates and builds a Target Profile; a small model composes a recipe from that profile alone; code does the brewing maths and checks the result. Everything runs locally.
 
-This is a prototype. The default model is an untrained stand-in (Llama 3.2 1B), and **most requests end in an "unusable output" error** until a fine-tuned model replaces it.
+This is a prototype. The default model is a fine-tuned Qwen3-8B (see [The fine-tuned model](#the-fine-tuned-model)), trained on only 20 examples. In a test of 10 new requests, 8 gave a recipe and about 3 were good. It often misses the strength asked for, and some requests end in an "unusable output" error.
 
 Terms are defined in [GLOSSARY.md](GLOSSARY.md). The model's input and output are specified in [docs/model-formats.md](docs/model-formats.md).
 
 ## Setup
 
-Needs Python 3.11 or later, Node.js 20.9 or later and [Ollama](https://ollama.com). Run all commands from the repository root.
+Needs Python 3.11 or later, Node.js 20.9 or later and [Ollama](https://ollama.com), running. The recipe model takes about 5 GB of memory on top of the embedder, so close other large applications on a 16 GB machine. Run all commands from the repository root.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -e 'backend[test]'
 npm install --prefix frontend
-ollama pull hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
 ollama pull hf.co/CompendiumLabs/bge-base-en-v1.5-gguf
 ```
+
+Then add the recipe model to Ollama as `brewbrain-qwen3-8b`, as described next. The model is not in this repository.
+
+## The fine-tuned model
+
+The recipe model is Qwen3-8B (base), fine-tuned with QLoRA on the examples in `data/finetuning/profiles.jsonl`. Each example is a Target Profile and the recipe JSON for it. The model's whole prompt is the Target Profile followed by a blank line, and it answers with the JSON and then stops ([docs/model-formats.md](docs/model-formats.md)).
+
+**If you have the model file** (`brewbrain-qwen3-8b-f16.gguf`), put it next to a file called `Modelfile` containing:
+
+```text
+FROM ./brewbrain-qwen3-8b-f16.gguf
+TEMPLATE """{{ .Prompt }}
+
+"""
+PARAMETER stop "<|endoftext|>"
+```
+
+and create the Ollama model, which also shrinks it to 4-bit (about 5 GB):
+
+```sh
+ollama create brewbrain-qwen3-8b -q q4_K_M -f Modelfile
+```
+
+The `TEMPLATE` matters: without it, Ollama wraps the prompt in a chat format the model never saw in training. Check what Ollama will send; the answer should be `'ABC\n\n'` and nothing else:
+
+```sh
+curl -s localhost:11434/api/generate \
+  -d '{"model":"brewbrain-qwen3-8b","prompt":"ABC","_debug_render_only":true}' \
+  | python3 -c 'import json,sys; print(repr(json.load(sys.stdin)["_debug_info"]["rendered_template"]))'
+```
+
+**To train it again**, the training script (`finetuning/train.py`) is kept out of git. It needs Apple Silicon (it uses MLX; it ran on a 16 GB M1 Pro in about 75 minutes, peaking at 7.5 GB) and writes everything under `data/finetuning/output/`. It downloads `Qwen/Qwen3-8B-Base` from Hugging Face, trains, and saves a merged 16-bit model in `data/finetuning/output/merged/`. Ollama cannot read Qwen3 weights directly, so convert them with [llama.cpp](https://github.com/ggml-org/llama.cpp) and then create the model as above:
+
+```sh
+python llama.cpp/convert_hf_to_gguf.py data/finetuning/output/merged \
+  --outtype f16 --outfile data/finetuning/output/brewbrain-qwen3-8b-f16.gguf
+```
+
+After any change to the Target Profile or output format, rebuild the training data (`python -m brewbrain.export`, then write the recipes) and train again.
 
 ## Data
 
@@ -61,7 +99,7 @@ Build the database, and rebuild it after changing the data or aliases. It prints
 .venv/bin/python -m brewbrain.build
 ```
 
-Then start the backend and the page in two terminals, and open http://localhost:3000.
+Check that Ollama has both models (`ollama list` shows `brewbrain-qwen3-8b` and the embedder). Then start the backend and the page in two terminals, and open http://localhost:3000.
 
 ```sh
 .venv/bin/uvicorn --factory brewbrain.app:create_app
@@ -70,6 +108,10 @@ Then start the backend and the page in two terminals, and open http://localhost:
 ```sh
 npm run dev --prefix frontend
 ```
+
+A recipe takes 15 to 30 seconds once the model is loaded, and longer the first time, or when the machine is short of memory (up to about 3 minutes was seen). The page waits up to 5½ minutes. The model stays loaded in Ollama for 30 minutes after its last use.
+
+If the page shows "Ollama has no model called brewbrain-qwen3-8b", create the model first (see above) or set `BREW_MODEL_NAME` to one you have.
 
 ### Export Target Profiles
 
@@ -95,7 +137,7 @@ curl -s localhost:8000/api/brew -H 'content-type: application/json' \
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `BREW_MODEL` | `ollama` | Model adapter: `ollama` or `fake` |
-| `BREW_MODEL_NAME` | `hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF` | Ollama model that composes recipes. Set this to use a fine-tuned model |
+| `BREW_MODEL_NAME` | `brewbrain-qwen3-8b` | Ollama model that composes recipes: the fine-tuned model, created as described above |
 | `BREW_EMBEDDER` | `ollama` | Embedder adapter: `ollama` or `fake`. Rebuild after changing it |
 | `BREW_EMBEDDER_NAME` | `hf.co/CompendiumLabs/bge-base-en-v1.5-gguf` | Ollama embedding model. Rebuild after changing it |
 | `BREW_OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama server |
@@ -111,6 +153,8 @@ curl -s localhost:8000/api/brew -H 'content-type: application/json' \
 - FG: from yeast attenuation alone. ABV: (OG − FG) × 131.25.
 
 ## Limits
+
+- The model was trained on 20 examples. It follows the output format and uses only ingredients it was offered, but it often misses the strength asked for (the check beneath the recipe reports this), can leave out a defining ingredient, and sometimes returns shares that do not add to 100, which gives "unusable output". There is no retry.
 
 - No fruit, spices, finings or water salts.
 - No colour. A colour figure in a request is ignored, and none is calculated; name a style instead ([why](docs/adr/0002-colour-is-not-a-target.md)).

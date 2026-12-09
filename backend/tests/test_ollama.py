@@ -49,6 +49,39 @@ def test_the_configured_model_receives_only_the_target_profile(settings, ollama)
     assert body["recipe"]["og"] == 1.050
 
 
+def test_the_fine_tuned_model_is_the_default_and_stays_loaded(settings, ollama):
+    url, received = ollama
+
+    post(settings, ollama_url=url)
+
+    [(_, sent)] = received
+    assert sent["model"] == "brewbrain-qwen3-8b"
+    assert sent["keep_alive"] == "30m"
+    assert sent["options"]["temperature"] == 0
+
+
+def test_a_missing_model_says_so(settings):
+    class Missing(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.send_response(404)
+            self.end_headers()
+            self.wfile.write(b'{"error":"model not found"}')
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Missing)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        body = post(settings, ollama_url=f"http://127.0.0.1:{server.server_port}")
+    finally:
+        server.shutdown()
+
+    assert body["recipe"] is None
+    assert "no model called brewbrain-qwen3-8b" in body["error"]
+    assert "README" in body["error"]
+
+
 def test_an_unreachable_model_is_a_clear_error_with_the_candidates(settings):
     body = post(settings, ollama_url="http://127.0.0.1:1")
 

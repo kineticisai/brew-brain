@@ -64,6 +64,7 @@ export default function Page() {
           placeholder="A hazy IPA with mango and pine, about 6.5% ABV"
         />
         <button disabled={busy}>{busy ? "Brewing…" : "Brew"}</button>
+        {busy && <p role="status">Composing the recipe. This can take a minute or two.</p>}
       </form>
 
       {error && <p className="error" role="alert">{error}</p>}
