@@ -1,0 +1,53 @@
+{
+ "RECIPES": {
+  "RECIPE": {
+   "NAME": "Extract Shortcut",
+   "TYPE": "Extract",
+   "BATCH_SIZE": "18.927",
+   "BOIL_TIME": "60",
+   "OG": "1.05",
+   "IBU": "30",
+   "NOTES": "",
+   "STYLE": {
+    "NAME": "Harbor IPA",
+    "TYPE": "Ale"
+   },
+   "FERMENTABLES": {
+    "FERMENTABLE": [
+     {
+      "NAME": "Syrup Concentrate",
+      "TYPE": "Extract",
+      "YIELD": "75",
+      "COLOR": "3",
+      "AMOUNT": "3.0"
+     }
+    ]
+   },
+   "HOPS": {
+    "HOP": [
+     {
+      "NAME": "Ridgepine",
+      "ALPHA": "10",
+      "AMOUNT": "0.03",
+      "USE": "Boil",
+      "TIME": "60"
+     }
+    ]
+   },
+   "YEASTS": {
+    "YEAST": {
+     "NAME": "Plain Ale",
+     "ATTENUATION": "78"
+    }
+   },
+   "MASH": {
+    "MASH_STEPS": {
+     "MASH_STEP": {
+      "STEP_TEMP": "67",
+      "STEP_TIME": "60"
+     }
+    }
+   }
+  }
+ }
+}

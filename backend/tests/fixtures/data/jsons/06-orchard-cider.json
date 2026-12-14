@@ -1,0 +1,45 @@
+{
+ "RECIPES": {
+  "RECIPE": {
+   "NAME": "Orchard Cider",
+   "TYPE": "All Grain",
+   "BATCH_SIZE": "18.927",
+   "BOIL_TIME": "60",
+   "OG": "1.05",
+   "IBU": "30",
+   "NOTES": "",
+   "STYLE": {
+    "NAME": "Common Cider",
+    "TYPE": "Cider"
+   },
+   "FERMENTABLES": {
+    "FERMENTABLE": [
+     {
+      "NAME": "Beet Sugar",
+      "TYPE": "Sugar",
+      "YIELD": "100",
+      "COLOR": "0",
+      "AMOUNT": "1.0"
+     }
+    ]
+   },
+   "HOPS": {
+    "HOP": []
+   },
+   "YEASTS": {
+    "YEAST": {
+     "NAME": "Plain Ale",
+     "ATTENUATION": "78"
+    }
+   },
+   "MASH": {
+    "MASH_STEPS": {
+     "MASH_STEP": {
+      "STEP_TEMP": "67",
+      "STEP_TIME": "60"
+     }
+    }
+   }
+  }
+ }
+}

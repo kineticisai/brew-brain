@@ -1,0 +1,128 @@
+kind,name,flavor_name
+fermentable,Pale 2-Row,Briess Brewers Malt
+fermentable,American - Pale 2-Row,Briess Brewers Malt
+fermentable,Pilsen,Weyermann Pilsner Malt
+fermentable,Pilsner,Weyermann Pilsner Malt
+fermentable,Pilsner Malt,Weyermann Pilsner Malt
+fermentable,Bohemian Pilsner,Weyermann Bohemian Pilsner Malt
+fermentable,Maris Otter Pale,Crisp Finest Maris Otter Ale Malt
+fermentable,Golden Promise,Simpsons Finest Pale Ale Golden Promise
+fermentable,Pale Ale,Briess Pale Ale Malt
+fermentable,Flaked Oats,Briess Brewers Oat Flakes
+fermentable,Rolled Oats,Briess Brewers Oat Flakes
+fermentable,Oat Malt,Simpsons Malted Oats
+fermentable,Flaked Wheat,Briess Brewers Red Wheat Flakes
+fermentable,Flaked Barley,Briess Brewers Barley Flakes
+fermentable,Flaked Corn,Briess Brewers Yellow Corn Flakes
+fermentable,Flaked Rice,Briess Brewers Brown Rice Flakes
+fermentable,Torrified Wheat,Briess Brewers Torrified Wheat
+fermentable,Chocolate,Briess Chocolate Malt
+fermentable,Pale Chocolate,Crisp Pale Chocolate Malt
+fermentable,Roasted Barley,Briess Roasted Barley
+fermentable,Black Patent,Briess Black Malt
+fermentable,Black Malt,Briess Black Malt
+fermentable,Carapils (Dextrine Malt),Briess Carapils Malt
+fermentable,American - Carapils (Dextrine Malt),Briess Carapils Malt
+fermentable,Carapils,Briess Carapils Malt
+fermentable,CaraFoam,Weyermann CaraFoam
+fermentable,Vienna,Weyermann Vienna Malt
+fermentable,Munich,Weyermann Munich Malt Type 1
+fermentable,Munich Light,Weyermann Munich Malt Type 1
+fermentable,Munich - Light 10L,Briess Bonlander Munich Malt 10L
+fermentable,Munich Dark,Weyermann Munich Malt Type 2
+fermentable,Munich - Dark 20L,Briess Aromatic Munich Malt 20L
+fermentable,Wheat,Briess Wheat Malt White
+fermentable,White Wheat,Briess Wheat Malt White
+fermentable,Wheat Malt,Briess Wheat Malt White
+fermentable,Pale Wheat,Weyermann Pale Wheat Malt
+fermentable,Red Wheat,Briess Wheat Malt Red
+fermentable,Rye,Briess Rye Malt
+fermentable,Acidulated Malt,Weyermann Acidulated Malt
+fermentable,Caramel / Crystal 10L,Briess Caramel Malt 10L
+fermentable,Caramel / Crystal 20L,Briess Caramel Malt 20L
+fermentable,Caramel / Crystal 40L,Briess Caramel Malt 40L
+fermentable,Caramel / Crystal 60L,Briess Caramel Malt 60L
+fermentable,American - Caramel / Crystal 60L,Briess Caramel Malt 60L
+fermentable,Crystal 60L,Briess Caramel Malt 60L
+fermentable,Caramel / Crystal 80L,Briess Caramel Malt 80L
+fermentable,Caramel / Crystal 120L,Briess Caramel Malt 120L
+fermentable,CaraMunich,Weyermann CaraMunich Type 1
+fermentable,CaraMunich I,Weyermann CaraMunich Type 1
+fermentable,CaraMunich II,Weyermann CaraMunich Type 2
+fermentable,CaraMunich III,Weyermann CaraMunich Type 3
+fermentable,CaraRed,Weyermann CaraRed
+fermentable,CaraAroma,Weyermann CaraAroma
+fermentable,Carafa II,Weyermann Carafa Type 2
+fermentable,Carafa III,Weyermann Carafa Type 3
+fermentable,Special B,Dingemans Special B MD
+fermentable,Special Roast,Briess Special Roast Malt
+fermentable,Victory,Briess Victory Malt
+fermentable,Melanoidin,Weyermann Melanoidin Malt
+fermentable,Aromatic,Dingemans Aromatic MD
+fermentable,Aromatic Malt,Dingemans Aromatic MD
+fermentable,Biscuit,Dingemans Biscuit 50 MD
+fermentable,Honey Malt,Briess American Honey Malt
+fermentable,Smoked Malt,Weyermann Beech Smoked Barley Malt
+fermentable,Brown,Crisp Brown Malt
+fermentable,Amber,Crisp Amber Malt
+fermentable,Cara Malt,Crisp Cara Malt
+hop,Fuggles,Fuggle
+hop,Styrian Goldings,Styrian Golding
+hop,Hallertau Hersbrucker,Hersbrucker
+hop,Domestic Hallertau,Hallertau (US)
+hop,Kent Goldings,East Kent Goldings
+hop,East Kent Golding,East Kent Goldings
+hop,"Goldings, East Kent",East Kent Goldings
+hop,Goldings,Golding
+hop,CTZ,Columbus
+hop,Zeus,Columbus
+hop,Hallertauer,Hallertau Mittelfrüh
+hop,Hallertau,Hallertau Mittelfrüh
+hop,German Hallertau,Hallertau Mittelfrüh
+hop,Hallertau Tradition (Germany),Hallertau Tradition
+hop,Czech Saaz,Saaz
+hop,Lemon Drop,Lemondrop
+hop,Millenium,Millennium
+hop,Tettnang,Tettnanger
+hop,German Tettnang,Tettnanger
+hop,Citra (11 AA),Citra
+hop,Cascade (7 AA),Cascade
+yeast,American Ale Yeast,Fermentis SafAle US-05
+yeast,English Ale Yeast,Fermentis SafAle S-04
+yeast,American Ale,Wyeast 1056 American Ale
+yeast,California Ale Yeast,White Labs WLP001 California Ale
+yeast,London Ale III,Wyeast 1318 London Ale III
+yeast,Nottingham Ale Yeast,Lallemand LalBrew Nottingham
+yeast,Saflager - German Lager Yeast W-34/70,Fermentis SafLager W-34/70
+yeast,Saflager - German Lager Yeast,Fermentis SafLager S-23
+yeast,Dry English Ale Yeast,White Labs WLP007 Crisp English Ale
+yeast,British Ale,Wyeast 1098 British Ale
+yeast,Irish Ale,Wyeast 1084 Irish Ale
+yeast,San Diego Super Yeast,White Labs WLP090 San Diego Super Ale
+yeast,German Ale/ Kölsch Yeast,White Labs WLP029 Kölsch Ale
+yeast,American Ale II,Wyeast 1272 American Ale II
+yeast,London ESB Ale,Wyeast 1968 London ESB Ale
+yeast,Irish Ale Yeast,White Labs WLP004 Irish Ale
+yeast,Weihenstephan Weizen,Wyeast 3068 Weihenstephan Weizen
+yeast,London Ale,Wyeast 1028 London Ale
+yeast,Safbrew - Wheat Beer Yeast,Fermentis SafAle WB-06
+yeast,Belgian Ale Yeast,White Labs WLP550 Belgian Ale
+yeast,Belgian Wit Ale Yeast,White Labs WLP400 Belgian Wit Ale
+yeast,Abbey Ale Yeast,White Labs WLP530 Abbey Ale
+yeast,Trappist High Gravity,Wyeast 3787 Belgian High Gravity
+yeast,Safbrew - Specialty Ale Yeast,Fermentis SafAle T-58
+yeast,Bavarian Lager,Wyeast 2206 Bavarian Lager
+yeast,French Saison,Wyeast 3711 French Saison
+yeast,Scottish Ale,Wyeast 1728 Scottish Ale
+yeast,British Ale Yeast,White Labs WLP005 British Ale
+yeast,German Bock Lager Yeast,White Labs WLP833 German Bock Lager
+yeast,German Lager Yeast,White Labs WLP830 German Lager
+yeast,Belgian Ale,Wyeast 1214 Belgian Abbey Style Ale
+yeast,American Wheat,Wyeast 1010 American Wheat
+yeast,Hefeweizen Ale Yeast,White Labs WLP300 Hefeweizen Ale
+yeast,California Ale V Yeast,White Labs WLP051 California V Ale
+yeast,Kölsch,Wyeast 2565 Kolsch
+yeast,Belgian Witbier,Wyeast 3944 Belgian Witbier
+yeast,Cream Ale Yeast Blend,White Labs WLP080 Cream Ale Yeast Blend
+yeast,West Yorkshire,Wyeast 1469 West Yorkshire Ale
+yeast,Mexican Lager Yeast,White Labs WLP940 Mexican Lager

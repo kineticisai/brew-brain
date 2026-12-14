@@ -1,0 +1,23 @@
+ingredient,type,flavor,intensity,source
+Fieldhouse Pale Malt,malt,bread,1.00,invented
+Fieldhouse Pale Malt,malt,cracker,1.00,invented
+Amber Toast,malt,toast,1.00,invented
+Amber Toast,malt,honey,1.00,invented
+Deep Kiln,malt,caramel,1.00,invented
+Deep Kiln,malt,toffee,1.00,invented
+Soft Oat Flake,malt,creamy,1.00,invented
+Night Roast,malt,roasted,1.00,invented
+Night Roast,malt,chocolate,1.00,invented
+Sunfall,hop,mango,1.00,invented
+Sunfall,hop,orange,1.00,invented
+Ridgepine,hop,pine,1.00,invented
+Ridgepine,hop,grapefruit,1.00,invented
+Quiet Valley,hop,floral,1.00,invented
+Hedgerow,hop,earthy,1.00,invented
+Hedgerow,hop,honey,1.00,invented
+Lonely Peak,hop,mango,1.00,invented
+Lonely Peak,hop,pine,1.00,invented
+Orchard Ale,yeast,peach,1.00,invented
+Orchard Ale,yeast,apricot,1.00,invented
+Hearth Ale,yeast,bread,1.00,invented
+Hearth Ale,yeast,plum,1.00,invented

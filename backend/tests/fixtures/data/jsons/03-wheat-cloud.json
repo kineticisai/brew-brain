@@ -1,0 +1,67 @@
+{
+ "RECIPES": {
+  "RECIPE": {
+   "NAME": "Wheat Cloud",
+   "TYPE": "All Grain",
+   "BATCH_SIZE": "18.927",
+   "BOIL_TIME": "60",
+   "OG": "1.062",
+   "IBU": "45",
+   "NOTES": "",
+   "STYLE": {
+    "NAME": "Cloudbank IPA",
+    "TYPE": "Ale"
+   },
+   "FERMENTABLES": {
+    "FERMENTABLE": [
+     {
+      "NAME": "Field Pale",
+      "TYPE": "Grain",
+      "YIELD": "80",
+      "COLOR": "2",
+      "AMOUNT": "2.5"
+     },
+     {
+      "NAME": "Pale Wheat",
+      "TYPE": "Grain",
+      "YIELD": "80",
+      "COLOR": "2",
+      "AMOUNT": "2.5"
+     }
+    ]
+   },
+   "HOPS": {
+    "HOP": [
+     {
+      "NAME": "Lonely Peak",
+      "ALPHA": "12",
+      "AMOUNT": "0.02",
+      "USE": "Boil",
+      "TIME": "60"
+     },
+     {
+      "NAME": "Lonely Peak",
+      "ALPHA": "12",
+      "AMOUNT": "0.02",
+      "USE": "Boil",
+      "TIME": "10"
+     }
+    ]
+   },
+   "YEASTS": {
+    "YEAST": {
+     "NAME": "Plain Ale",
+     "ATTENUATION": "78"
+    }
+   },
+   "MASH": {
+    "MASH_STEPS": {
+     "MASH_STEP": {
+      "STEP_TEMP": "67",
+      "STEP_TIME": "60"
+     }
+    }
+   }
+  }
+ }
+}
