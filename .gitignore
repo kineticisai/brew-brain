@@ -8,5 +8,6 @@ __pycache__/
 node_modules/
 .next/
 *.db
-/ISSUES.md
 /finetuning/train.py
+*.md
+!README.md
