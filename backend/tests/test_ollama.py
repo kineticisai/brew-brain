@@ -63,9 +63,11 @@ def test_the_fine_tuned_model_is_the_default_and_stays_loaded(settings, ollama):
 def test_a_missing_model_says_so(settings):
     class Missing(BaseHTTPRequestHandler):
         def do_POST(self):
+            reply = b'{"error":"model not found"}'
             self.send_response(404)
+            self.send_header("Content-Length", str(len(reply)))
             self.end_headers()
-            self.wfile.write(b'{"error":"model not found"}')
+            self.wfile.write(reply)
 
         def log_message(self, *args):
             pass
@@ -79,7 +81,7 @@ def test_a_missing_model_says_so(settings):
 
     assert body["recipe"] is None
     assert "no model called brewbrain-qwen3-8b" in body["error"]
-    assert "README" in body["error"]
+    assert "CLAUDE.md" in body["error"]
 
 
 def test_an_unreachable_model_is_a_clear_error_with_the_candidates(settings):

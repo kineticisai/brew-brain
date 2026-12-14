@@ -93,8 +93,16 @@ def _usage(recipes):
     return {i: count / len(recipes) for i, count in counts.items()}
 
 
+def _main_grains(recipes):
+    """The fermentable with the largest share in each recipe."""
+    return {max(r["grains"], key=lambda grain: grain[1])[0] for r in recipes if r["grains"]}
+
+
 def candidate_ingredients(store, recipes, styles, targets):
-    """Ranked by flavor-tag matches combined with use in similar recipes and styles."""
+    """Ranked by flavor-tag matches combined with use in similar recipes and styles.
+
+    Required ingredients and the similar recipes' main grains always have a place.
+    """
     wanted = set(targets["flavors"])
     in_similar = _usage(recipes)
     style_ids = {style["id"] for style in styles}
@@ -130,7 +138,9 @@ def candidate_ingredients(store, recipes, styles, targets):
         for item in sorted(pool, key=lambda i: -i["uses"]):
             common.setdefault(item["same_as"], item)
         spellings = {i["same_as"]: i for i in required}
-        for item in pool:
+        # A base malt rarely carries the asked-for flavors, so ranking alone can drop it.
+        main = _main_grains(recipes)
+        for item in [i for i in pool if i["id"] in main] + pool:
             spellings.setdefault(item["same_as"], common[item["same_as"]])
         chosen = list(spellings.values())
         chosen += [i for i in required if i not in chosen]

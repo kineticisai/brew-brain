@@ -62,10 +62,13 @@ def _ollama(url, path, body, timeout=300):
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.load(response)
     except urllib.error.HTTPError as problem:
-        detail = problem.read().decode(errors="replace")[:300]
+        try:
+            detail = problem.read().decode(errors="replace")[:300]
+        except OSError:
+            detail = f"HTTP {problem.code}"
         if problem.code == 404:
             raise AdapterError(
-                f"Ollama has no model called {body['model']}. See the README for how to create or pull it. ({detail})"
+                f"Ollama has no model called {body['model']}. See CLAUDE.md for how to create or pull it. ({detail})"
             ) from problem
         raise AdapterError(f"Ollama refused {body['model']}: {detail}") from problem
     except (OSError, ValueError) as problem:

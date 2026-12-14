@@ -1,5 +1,7 @@
 import pytest
 
+from brewbrain import retrieval
+
 
 def names(items):
     return [item["name"] for item in items]
@@ -97,6 +99,15 @@ def test_the_build_reports_unmatched_names(tmp_path, capsys):
                 "--db", str(tmp_path / "a.db"), "--embedder", "fake"])
 
     assert "Mystery Grain" in capsys.readouterr().out
+
+
+def test_flavored_grains_do_not_crowd_out_a_similar_recipes_main_grain(brew, monkeypatch):
+    monkeypatch.setitem(retrieval.INGREDIENT_LIMITS, "fermentable", 2)
+
+    found = brew("caramel, toffee, toast and honey")["candidates"]["ingredients"]["fermentables"]
+
+    assert "Field Pale" in names(found)  # untagged by these flavors, but the bulk of each grain bill
+    assert len(found) == 2
 
 
 # Required and excluded ingredients (ticket 06)
